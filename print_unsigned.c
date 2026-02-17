@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   print_unsigned.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fhideki- <fhideki-@student.42porto.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/17 13:40:45 by fhideki-          #+#    #+#             */
+/*   Updated: 2026/02/17 14:40:29 by fhideki-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 // Print unsigned int
@@ -31,16 +43,16 @@ char	*ft_utoa(unsigned int nbr)
 		len--;
 	}
 	return (str);
-
 }
-int		print_unsigned(unsigned int nbr)
+
+int	print_unsigned(unsigned int nbr)
 {
 	char	*str;
-	int	count;
+	int		count;
 
 	count = 0;
 	if (nbr == 0)
-		return write(1, "0", 1);
+		return (write(1, "0", 1));
 	else
 	{
 		str = ft_utoa(nbr);

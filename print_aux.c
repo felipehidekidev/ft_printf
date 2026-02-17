@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   print_aux.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fhideki- <fhideki-@student.42porto.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/17 13:40:25 by fhideki-          #+#    #+#             */
+/*   Updated: 2026/02/17 14:31:10 by fhideki-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 // Print character
@@ -32,7 +44,7 @@ int	print_nbr(int nbr)
 }
 
 // Print percent
-int		print_percent(void)
+int	print_percent(void)
 {
 	ft_putchar_fd('%', 1);
 	return (1);

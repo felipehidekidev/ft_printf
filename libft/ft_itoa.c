@@ -1,43 +1,55 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_itoa.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fhideki- <fhideki-@student.42porto.co      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/11 12:15:53 by fhideki-          #+#    #+#             */
+/*   Updated: 2025/11/11 12:32:41 by fhideki-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-static int	ft_count_digits(int n)
+static int	count_digits(int n)
 {
-	int	count;
+	int	len;
 
-	count = 0;
+	len = 0;
 	if (n <= 0)
-		count = 1;
+		len++;
 	while (n != 0)
 	{
-		count++;
-		n /= 10;
+		n = n / 10;
+		len++;
 	}
-	return (count);
+	return (len);
 }
 
 char	*ft_itoa(int n)
 {
-	int		len;
-	char	*str;
 	long	nb;
+	char	*s;
+	int		len;
 
 	nb = n;
-	len = ft_count_digits(n);
-	str = (char *)malloc(sizeof(char) * (len + 1));
-	if (!str)
+	len = count_digits(n);
+	s = malloc(len + 1);
+	if (!s)
 		return (NULL);
-	str[len] = '\0';
-	if (n == 0)
-		str[0] = '0';
+	s[len] = '\0';
+	if (nb == 0)
+		s[0] = '0';
 	if (nb < 0)
 	{
-		str[0] = '-';
+		s[0] = '-';
 		nb = -nb;
 	}
-	while (nb > 0)
+	while (nb)
 	{
-		str[--len] = (nb % 10) + '0';
-		nb /= 10;
+		s[--len] = (nb % 10) + '0';
+		nb = nb / 10;
 	}
-	return (str);
+	return (s);
 }

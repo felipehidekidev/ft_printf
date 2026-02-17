@@ -8,13 +8,18 @@ OBJS = $(SRCS:.c=.o)
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -gdwarf-4 
 
 all: $(NAME)
 
+#$(NAME): $(OBJS)
+#	make -C $(LIBFT_DIR)
+#	ar rcs $(NAME) $(OBJS) $(LIBFT_DIR)/*.o
+
 $(NAME): $(OBJS)
 	make -C $(LIBFT_DIR)
-	ar rcs $(NAME) $(OBJS) $(LIBFT_DIR)/*.o
+	cp $(LIBFT_DIR)/libft.a $(NAME)
+	ar rcs $(NAME) $(OBJS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -I. -I$(LIBFT_DIR) -c $< -o $@

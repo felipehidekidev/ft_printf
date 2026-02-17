@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fhideki- <fhideki-@student.42porto.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/17 13:39:26 by fhideki-          #+#    #+#             */
+/*   Updated: 2026/02/17 14:29:21 by fhideki-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 int	print_format(va_list *ap, const char format)
@@ -33,15 +45,11 @@ int	ft_printf(const char *format, ...)
 	count = 0;
 	while (*format != '\0')
 	{
-		if (*format == '%')
+		if (*format == '%' && *(format + 1))
 		{
-			format++;
-			if (*format)
-				count += print_format(&ap, *format);
-			else
-				break;
+			count += print_format(&ap, *(++format));
 		}
-		else
+		else if (*format != '%')
 		{
 			ft_putchar_fd(*format, 1);
 			count++;
